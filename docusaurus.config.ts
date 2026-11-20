@@ -8,6 +8,15 @@ const config: Config = {
   title: 'JobMetric',
   tagline: 'Powerful Laravel packages and tools for developers',
   favicon: 'img/favicon.svg',
+  headTags: [
+    {
+      tagName: 'meta',
+      attributes: {
+        name: 'google-site-verification',
+        content: '00plA5HzyXjOPI5asdth-mtUH2sybRo-PRb83dEoEDc',
+      },
+    },
+  ],
 
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
   future: {
