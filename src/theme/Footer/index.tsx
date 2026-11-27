@@ -4,6 +4,7 @@ import styles from './styles.module.css';
 
 export default function Footer() {
   const mark = useBaseUrl('/img/faveicon.svg');
+  const sitemap = useBaseUrl('/sitemap/');
 
   return (
     <footer className={styles.footer}>
@@ -20,6 +21,7 @@ export default function Footer() {
                 <li><Link to="/jobic">Jobic CMS</Link></li>
                 <li><Link to="/packages/intro">Package documentation</Link></li>
                 <li><Link to="/blog">Blog</Link></li>
+                <li><a href={sitemap}>Sitemap</a></li>
               </ul>
             </div>
             <div>
