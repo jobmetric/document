@@ -1,19 +1,14 @@
-facebook:
-  label: Facebook
-  permalink: /facebook
-  description: Facebook tag description
+jobic:
+  label: Jobic
+  permalink: /jobic
+  description: Product news and guides from the Jobic team.
 
-hello:
-  label: Hello
-  permalink: /hello
-  description: Hello tag description
+laravel:
+  label: Laravel
+  permalink: /laravel
+  description: Building websites and applications with Laravel.
 
-docusaurus:
-  label: Docusaurus
-  permalink: /docusaurus
-  description: Docusaurus tag description
-
-hola:
-  label: Hola
-  permalink: /hola
-  description: Hola tag description
+open-source:
+  label: Open source
+  permalink: /open-source
+  description: Reusable packages and tools from JobMetric.
