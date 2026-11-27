@@ -95,6 +95,15 @@
   letter-spacing: -.065em;
 }
 
+.portrait {
+  inline-size: clamp(8rem, 17vw, 12.5rem);
+  block-size: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 1px solid #aaf4d078;
+  border-radius: 1.25rem;
+}
+
 .profile { padding: clamp(1.15rem, 3vw, 1.8rem); }
 .role { color: var(--ifm-color-primary); font-weight: 700; margin-block-end: .35rem; }
 .profile h3 { font-size: clamp(1.5rem, 3vw, 2.35rem); letter-spacing: -.045em; margin: 0; }
