@@ -1,0 +1,240 @@
+---
+sidebar_position: 3
+sidebar_label: Showcase
+description: Build a reusable banner, an installable reporting module, and a component with owned extensions in Laravel.
+---
+
+import Link from "@docusaurus/Link";
+
+# Laravel Extension Showcase
+
+Build three features with Laravel Extension. Each scenario shows what to scaffold, which code belongs in the extension, and how to verify the result in a Laravel application.
+
+:::note Before you start
+Complete the [installation guide](./installation.md) and run the examples in a development application. The paths below assume Laravel's default App namespace. Each scenario is sample application code, so start with unused extension names.
+:::
+
+## Understanding Extension Components
+
+| Piece | What it does | Example |
+| --- | --- | --- |
+| Extension type | Organizes discoverable features | Module or a host-defined Component |
+| Extension class and manifest | Describe a feature and declare its resources | Banner.php and extension.json |
+| Plugin instance | Stores configuration for one use of an installed extension | Homepage banner |
+| Composition | Lets one extension own the lifecycle of declared children | Shop owns LatestProducts |
+
+## Reusable Banner Module
+
+<div className="group relative overflow-hidden rounded-2xl border border-gray-200 dark:border-gray-700 bg-gradient-to-br from-white to-gray-50 dark:from-gray-800 dark:to-gray-900 p-6 sm:p-8 my-6">
+  <p className="text-sm font-semibold text-primary">Plugin instances</p>
+  <h3 className="text-2xl font-bold mb-3">One implementation, two placements</h3>
+  <p className="mb-0">A homepage and a campaign landing page need different messages. Share the banner code and store each message in its own plugin record.</p>
+</div>
+
+### 1. Generate the module
+
+```bash
+php artisan extension:make Module Banner --multiple --no-interaction
+```
+
+Keep the generated manifest next to Banner.php. Verify that its multiple flag is true. Replace the generated class with this implementation:
+
+```php
+<?php
+
+namespace App\Extensions\Module\Banner;
+
+use JobMetric\CustomField\CustomFieldBuilder;
+use JobMetric\Extension\Contracts\AbstractExtension;
+use JobMetric\Extension\Kernel\ExtensionCore;
+use JobMetric\Form\FormBuilder;
+
+class Banner extends AbstractExtension
+{
+    public function configuration(ExtensionCore $extension): void
+    {
+        $extension->name('banner');
+    }
+
+    public function form(): FormBuilder
+    {
+        return (new FormBuilder)->tab(function ($tab) {
+            $tab->id('content')
+                ->label('Content')
+                ->selected()
+                ->group(function ($group) {
+                    $group->label('Banner copy')
+                        ->customField(function (CustomFieldBuilder $field) {
+                            $field::text()->name('headline')
+                                ->label('Headline')
+                                ->validation('required|string|max:120');
+                        });
+                });
+        });
+    }
+
+    public function handle(array $options = []): ?string
+    {
+        return $options['headline'] ?? null;
+    }
+}
+```
+
+### 2. Install and configure both placements
+
+```bash
+php artisan extension:install Module Banner
+```
+
+Run this once from a trusted setup command or Laravel Tinker:
+
+```php
+use JobMetric\Extension\Facades\Plugin;
+
+$homepage = Plugin::add('Module', 'Banner', [
+    'name' => 'Homepage banner',
+    'status' => true,
+    'fields' => ['headline' => 'Welcome to our website'],
+]);
+
+$campaign = Plugin::add('Module', 'Banner', [
+    'name' => 'Campaign banner',
+    'status' => true,
+    'fields' => ['headline' => 'See what is new this season'],
+]);
+```
+
+### 3. Render the selected instance
+
+Use the stored plugin ID for the placement. Your application decides which ID belongs on which page.
+
+```php
+$headline = Plugin::run($pluginId);
+```
+
+```blade
+@if ($headline !== null)
+    <aside aria-label="Announcement">{{ $headline }}</aside>
+@endif
+```
+
+**Verify the result:** The two instances return different headlines. A blank headline fails validation when creating an instance. A disabled instance returns null, so the announcement is omitted.
+
+## Optional Reporting Feature
+
+<div className="group relative overflow-hidden rounded-2xl border border-gray-200 dark:border-gray-700 bg-gradient-to-br from-white to-gray-50 dark:from-gray-800 dark:to-gray-900 p-6 sm:p-8 my-6">
+  <p className="text-sm font-semibold text-primary">Routes and authorization</p>
+  <h3 className="text-2xl font-bold mb-3">Install an internal report only where it is needed</h3>
+  <p className="mb-0">Ship the route with the module. Keep access decisions in the host application's authorization layer.</p>
+</div>
+
+### 1. Scaffold the reporting module
+
+```bash
+php artisan extension:make Module Reporting --route --no-interaction
+```
+
+Keep the generated manifest and class. Ensure the class's configuration method registers the route file:
+
+```php
+public function configuration(ExtensionCore $extension): void
+{
+    $extension->name('reporting')->hasRoute();
+}
+```
+
+### 2. Define a protected route
+
+In app/Extensions/Module/Reporting/routes/route.php:
+
+```php
+<?php
+
+use Illuminate\Support\Facades\Route;
+
+Route::middleware(['web', 'auth', 'can:view-reports'])
+    ->get('/internal/reports/summary', function () {
+        return response()->json(['report' => 'summary']);
+    })
+    ->name('internal.reports.summary');
+```
+
+Register the view-reports ability in the host application using the permissions appropriate to your users. The sample response is a stub; replace it with the data your report should return.
+
+### 3. Install and inspect
+
+```bash
+php artisan extension:install Module Reporting
+php artisan route:list --name=internal.reports.summary
+```
+
+**Verify the result:** The route appears after installation. An authenticated user with the ability receives the summary response; an authenticated user without it receives 403. Refresh the Laravel route cache after changing installed extensions in deployments that cache routes.
+
+## Component with Child Extensions
+
+<div className="group relative overflow-hidden rounded-2xl border border-gray-200 dark:border-gray-700 bg-gradient-to-br from-white to-gray-50 dark:from-gray-800 dark:to-gray-900 p-6 sm:p-8 my-6">
+  <p className="text-sm font-semibold text-primary">Composition</p>
+  <h3 className="text-2xl font-bold mb-3">Ship a feature and its supporting modules together</h3>
+  <p className="mb-0">A Shop component can own a LatestProducts module. Both have their own class and manifest, and installation is coordinated through the Shop root.</p>
+</div>
+
+### 1. Register the types
+
+Run this in a host service provider's register method before kernel discovery. Module is already a default type; ensure it remains registered in your configuration.
+
+```php
+use JobMetric\Extension\Facades\ExtensionTypeRegistry;
+
+ExtensionTypeRegistry::register('Component', [
+    'contains' => ['Module'],
+]);
+```
+
+### 2. Declare the manifest and filesystem layout
+
+In Shop's extension.json, use the generated metadata and add the children descriptor:
+
+```json
+{
+  "extension": "Component",
+  "name": "Shop",
+  "title": "Shop",
+  "version": "1.0.0",
+  "multiple": false,
+  "priority": 0,
+  "depends": [],
+  "children": [
+    {"type": "Module", "name": "LatestProducts"}
+  ]
+}
+```
+
+```text
+app/Extensions/Component/Shop/
+├── Shop.php
+├── extension.json
+└── Extensions/Module/LatestProducts/
+    ├── LatestProducts.php
+    └── extension.json
+```
+
+The child manifest uses Module and LatestProducts as its type and name. Both classes implement the [extension contract](./deep-diving/abstract-extension.md). The child class must use the nested namespace App\Extensions\Component\Shop\Extensions\Module\LatestProducts.
+
+### 3. Install the parent and resolve the child
+
+```bash
+php artisan extension:install Component Shop
+```
+
+```php
+use App\Extensions\Component\Shop\Shop;
+use JobMetric\Extension\Facades\Extension;
+
+$child = Extension::getInfo('Module', 'LatestProducts', false, Shop::class);
+```
+
+**Verify the result:** The child is installed through Shop and can be looked up using the owner's namespace. A direct attempt to install the child is rejected. Review the [composition guide](./deep-diving/composition.md) before adding migrations, dependencies, or upgrades.
+
+## Get Started
+
+<Link to="/packages/laravel-extension/installation">Install Laravel Extension</Link>, then use the <Link to="/packages/laravel-extension/deep-diving/services/plugin">Plugin Service reference</Link> to integrate plugin configuration and rendering into your application.
