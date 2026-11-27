@@ -1,0 +1,146 @@
+.shell {
+  max-inline-size: 77rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 3.5rem);
+}
+
+.hero {
+  color: var(--jobmetric-white);
+  background:
+    radial-gradient(ellipse at 78% 60%, #235944 0%, transparent 62%),
+    var(--jobmetric-night);
+  border-block-end: 1px solid var(--jobmetric-border);
+}
+
+.hero .shell { padding-block: clamp(3.75rem, 8vw, 7rem); }
+
+.kicker {
+  font-size: .875rem;
+  font-weight: 750;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ifm-color-primary);
+  margin-block-end: .75rem;
+}
+
+.hero .kicker, .hero em { color: var(--jobmetric-mint); }
+.hero em { font-style: normal; }
+
+.hero h1 {
+  color: inherit;
+  font-size: clamp(3rem, 8vw, 6.6rem);
+  line-height: .98;
+  letter-spacing: -.065em;
+  margin-block-end: 1.35rem;
+}
+
+.lead {
+  max-inline-size: 39rem;
+  color: var(--jobmetric-muted);
+  font-size: clamp(1.065rem, 2.2vw, 1.25rem);
+  margin: 0;
+}
+
+.people { padding-block: clamp(3rem, 7vw, 5rem); }
+
+.team h2 {
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  letter-spacing: -.045em;
+  line-height: 1.08;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.9rem, 3vw, 1.5rem);
+  margin-block-start: 1.5rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 1rem;
+  background: var(--ifm-background-surface-color);
+  overflow: hidden;
+}
+
+.monogram {
+  min-block-size: clamp(10rem, 22vw, 15rem);
+  display: grid;
+  place-items: center;
+  background:
+    repeating-linear-gradient(45deg, transparent 0 15px, #aaf4d014 15px 16px),
+    radial-gradient(ellipse at 50% 72%, #28624a, #132d23);
+  border-block-end: 1px solid var(--jobmetric-border);
+}
+
+.card:nth-child(2) .monogram {
+  background:
+    repeating-linear-gradient(-45deg, transparent 0 15px, #aaf4d014 15px 16px),
+    radial-gradient(ellipse at 50% 72%, #234e3e, #142924);
+}
+
+.monogram span {
+  display: grid;
+  place-items: center;
+  inline-size: clamp(6rem, 15vw, 9rem);
+  aspect-ratio: 1;
+  border: 1px solid #aaf4d078;
+  border-radius: 1.4rem;
+  background: #102b22cf;
+  color: var(--jobmetric-mint);
+  font-size: clamp(2.4rem, 5.5vw, 4rem);
+  font-weight: 750;
+  letter-spacing: -.065em;
+}
+
+.profile { padding: clamp(1.15rem, 3vw, 1.8rem); }
+.role { color: var(--ifm-color-primary); font-weight: 700; margin-block-end: .35rem; }
+.profile h3 { font-size: clamp(1.5rem, 3vw, 2.35rem); letter-spacing: -.045em; margin: 0; }
+
+.contacts, .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.contacts { list-style: none; padding: 0; margin: 1rem 0 0; }
+.contacts a, .actions a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.65rem;
+  padding: .45rem .75rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: .45rem;
+  color: var(--ifm-color-content);
+  font-weight: 650;
+}
+
+.contacts a:hover, .actions a:hover {
+  color: var(--ifm-color-primary);
+  border-color: var(--ifm-color-primary);
+}
+
+.team a:focus-visible { outline: 2px solid var(--ifm-color-primary); outline-offset: 3px; }
+
+.invitation { background: var(--ifm-color-emphasis-100); }
+.invitation .shell {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem;
+  padding-block: clamp(2.75rem, 6vw, 4.75rem);
+}
+.invitation p:last-child { margin: 0; }
+.actions a { background: var(--ifm-background-surface-color); }
+.actions a:first-child, .actions a:first-child:hover {
+  background: var(--jobmetric-ink);
+  color: var(--jobmetric-mint);
+  border-color: var(--jobmetric-border);
+}
+
+@media (max-width: 630px) {
+  .cards { grid-template-columns: minmax(0, 1fr); }
+}
