@@ -6,8 +6,8 @@ import type * as Preset from '@docusaurus/preset-classic';
 
 const config: Config = {
   title: 'JobMetric',
-  tagline: 'Powerful Laravel packages and tools for developers',
-  favicon: 'img/favicon.svg',
+  tagline: 'Open-source Laravel packages and the Jobic CMS',
+  favicon: 'img/faveicon.svg',
   headTags: [
     {
       tagName: 'meta',
@@ -73,22 +73,7 @@ const config: Config = {
   markdown: {
     mermaid: true,
   },
-  clientModules: [
-    require.resolve('./src/clientModules/projectsDropdown.tsx'),
-    require.resolve('./src/clientModules/customFooter.tsx'),
-  ],
   plugins: [
-    [
-      '@docusaurus/plugin-content-docs',
-      {
-        id: 'projects',
-        path: 'projects',
-        routeBasePath: 'projects',
-        sidebarPath: './sidebars.ts',
-        sidebarCollapsible: true,
-        editUrl: 'https://github.com/jobmetric/document/blob/master/',
-      },
-    ],
     [
       '@docusaurus/plugin-content-docs',
       {
@@ -110,15 +95,11 @@ const config: Config = {
     navbar: {
       title: 'JobMetric',
       logo: {
-        alt: 'JobMetric Logo',
-        src: 'img/logo.svg',
+        alt: '',
+        src: 'img/faveicon.svg',
       },
       items: [
-        {
-          type: 'html',
-          position: 'left',
-          value: '<div id="projects-dropdown-container"></div>',
-        },
+        {to: '/jobic', label: 'Explore Jobic', position: 'right', className: 'jobic-nav-link'},
         {
           type: 'docSidebar',
           docsPluginId: 'packages',
@@ -127,17 +108,14 @@ const config: Config = {
           label: 'Packages',
         },
         {to: '/blog', label: 'Blog', position: 'left'},
-        {to: '/team', label: 'Team', position: 'right'},
+        {to: '/team', label: 'Team', position: 'left'},
         {
           href: 'https://github.com/jobmetric',
           label: 'GitHub',
           position: 'right',
+          className: 'jobmetric-github-link',
         },
       ],
-    },
-    footer: {
-      style: 'dark',
-      copyright: `© ${new Date().getFullYear()} JobMetric.`,
     },
     prism: {
       theme: prismThemes.github,

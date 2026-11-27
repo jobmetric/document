@@ -1,6 +1,5 @@
 import type {ReactNode} from 'react';
 import Layout from '@theme/Layout';
-import CustomFooter from '@site/src/components/CustomFooter';
 
 interface TeamMember {
   name: string;
@@ -81,7 +80,6 @@ export default function Team(): ReactNode {
           </div>
         </div>
       </main>
-      <CustomFooter />
     </Layout>
   );
 }

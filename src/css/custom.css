@@ -11,6 +11,13 @@
 
 /* You can override the default Infima variables here. */
 :root {
+    --jobmetric-night: #0a1914;
+    --jobmetric-ink: #102b22;
+    --jobmetric-mint: #aaf4d0;
+    --jobmetric-white: #f4fff8;
+    --jobmetric-muted: #d5e8dc;
+    --jobmetric-border: #35644e;
+    --ifm-navbar-height: 4.75rem;
     --ifm-color-primary: #078669;
     --ifm-color-primary-dark: #06795e;
     --ifm-color-primary-darker: #067259;
@@ -34,13 +41,80 @@
     --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
 }
 
-/* Projects Dropdown Container */
-#projects-dropdown-container {
-  display: inline-block;
-  position: relative;
+.navbar.navbar--fixed-top {
+  --ifm-navbar-background-color: var(--jobmetric-night);
+  --ifm-navbar-link-color: var(--jobmetric-white);
+  --ifm-navbar-link-hover-color: var(--jobmetric-mint);
+  --ifm-color-content: var(--jobmetric-white);
+  --ifm-menu-color: var(--jobmetric-white);
+  --ifm-menu-color-active: var(--jobmetric-mint);
+  --ifm-menu-color-background-active: #1e4535;
+  --ifm-menu-color-background-hover: #1a382c;
+  border-block-end: 1px solid #244638;
+  background-image: linear-gradient(105deg, #142f25, transparent 37%);
+  box-shadow: none;
+  padding-inline: 0;
 }
 
-/* Custom Projects Dropdown - All styles are in ProjectsDropdown component styles.module.css */
+.navbar__inner {
+  max-inline-size: 77rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 3.5rem);
+}
+
+.navbar__brand {
+  color: var(--jobmetric-white);
+  margin-inline-end: 0;
+  min-inline-size: fit-content;
+  border-radius: .6rem;
+}
+
+.navbar__title { font-size: 1.22rem; letter-spacing: -.045em; }
+.navbar__logo {
+  display: grid;
+  place-items: center;
+  inline-size: 2.35rem;
+  block-size: 2.35rem;
+  margin-inline-end: .65rem;
+  border: 1px solid #426a58;
+  border-radius: .65rem;
+  background: #1a392e;
+}
+
+.navbar__logo img { inline-size: 1.4rem; block-size: auto; }
+.navbar__link { border-radius: .55rem; font-size: .95rem; }
+.navbar__link:hover, .navbar__link--active { background: #1a382c; }
+.navbar__link--active { color: var(--jobmetric-mint); }
+
+.navbar__link.jobic-nav-link,
+.navbar-sidebar .menu__link.jobic-nav-link {
+  color: var(--jobmetric-ink);
+  background: var(--jobmetric-mint);
+  font-weight: 750;
+}
+
+.navbar__link.jobic-nav-link { margin-inline-start: .45rem; }
+.navbar__link.jobic-nav-link:hover,
+.navbar-sidebar .menu__link.jobic-nav-link:hover { background: #d0ffe8; color: var(--jobmetric-ink); }
+.navbar__link.jobic-nav-link.navbar__link--active { box-shadow: inset 0 -3px #458867; }
+.navbar__link.jobmetric-github-link { color: var(--jobmetric-muted); }
+.navbar-sidebar { background: var(--jobmetric-night); }
+.navbar-sidebar__brand { border-block-end: 1px solid var(--jobmetric-border); }
+.navbar-sidebar .menu__link { min-block-size: 2.75rem; }
+.navbar :is(a, button):focus-visible { outline: 2px solid var(--jobmetric-mint); outline-offset: 3px; }
+
+@media (min-width: 997px) {
+  .navbar__inner {
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(0, 1fr) repeat(3, auto) minmax(0, 1fr);
+    gap: .35rem;
+  }
+
+  .navbar__inner > .navbar__items:not(.navbar__items--right) { display: contents; }
+  .navbar__inner > .navbar__items--right { justify-self: end; gap: .35rem; }
+  .navbar__inner .navbar__brand { justify-self: start; }
+}
 
 /* Remove underline from all links globally */
 a {
@@ -63,27 +137,4 @@ a:visited {
 a.underline,
 .underline a {
   text-decoration: underline !important;
-}
-
-/* Minimal footer styling for Docusaurus */
-footer.footer {
-  padding: 0.5rem 0 !important;
-  background: transparent !important;
-}
-
-footer.footer .footer__links {
-  display: none !important;
-}
-
-footer.footer .footer__copyright {
-  text-align: center;
-  font-size: 0.75rem;
-  color: var(--ifm-color-content-secondary);
-  padding: 0;
-  margin: 0;
-}
-
-/* Hide default footer on homepage and show custom one */
-body[data-page-type="home"] footer.footer {
-  display: none !important;
 }
