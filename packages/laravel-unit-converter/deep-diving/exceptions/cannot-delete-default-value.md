@@ -277,8 +277,8 @@ public function changeBase(Request $request, int $currentBaseId)
 
 ## Related Exceptions
 
-- [UnitTypeDefaultValueException](./unit-type-default-value) - When first unit doesn't have value = 1
-- [UnitTypeUseDefaultValueException](./unit-type-use-default-value) - When creating duplicate base unit
-- [UnitTypeCannotChangeDefaultValueException](./unit-type-cannot-change-default-value) - When trying to modify base unit's value
-- [UnitTypeUsedInException](./unit-type-used-in) - When unit is used in relations
+- [UnitTypeDefaultValueException](./unit-type-default-value.md) - When first unit doesn't have value = 1
+- [UnitTypeUseDefaultValueException](./unit-type-use-default-value.md) - When creating duplicate base unit
+- [UnitTypeCannotChangeDefaultValueException](./unit-type-cannot-change-default-value.md) - When trying to modify base unit's value
+- [UnitTypeUsedInException](./unit-type-used-in.md) - When unit is used in relations
 

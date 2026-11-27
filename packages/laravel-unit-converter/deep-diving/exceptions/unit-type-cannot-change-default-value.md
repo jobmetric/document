@@ -258,7 +258,7 @@ function isValueEditable(unit) {
 
 ## Related Exceptions
 
-- [UnitTypeDefaultValueException](./unit-type-default-value) - When first unit doesn't have value = 1
-- [UnitTypeUseDefaultValueException](./unit-type-use-default-value) - When creating duplicate base unit
-- [CannotDeleteDefaultValueException](./cannot-delete-default-value) - When trying to delete base unit
+- [UnitTypeDefaultValueException](./unit-type-default-value.md) - When first unit doesn't have value = 1
+- [UnitTypeUseDefaultValueException](./unit-type-use-default-value.md) - When creating duplicate base unit
+- [CannotDeleteDefaultValueException](./cannot-delete-default-value.md) - When trying to delete base unit
 

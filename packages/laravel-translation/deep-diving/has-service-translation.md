@@ -3,8 +3,6 @@ sidebar_position: 2
 sidebar_label: HasServiceTranslation
 ---
 
-import Link from "@docusaurus/Link";
-
 # HasServiceTranslation Trait
 
 The `HasServiceTranslation` trait provides **reusable translation management methods for CRUD services**. It automatically reads translatable fields from your model's `$translatables` property and provides methods to sync and normalize translation payloads.
@@ -385,7 +383,7 @@ Translatable fields are cached statically per model class. This means:
 
 ## See Also
 
-- <Link to="./has-translation">HasTranslation Trait</Link> - Model-level translation trait
-- <Link to="./translation-service">Translation Service</Link> - Shared service entry point for set-translation workflows
-- <Link to="./events">Translation Events</Link> - Events fired during translation operations
+- [HasTranslation Trait](./has-translation.md) - Model-level translation trait
+- [Translation Service](./translation-service.md) - Shared service entry point for set-translation workflows
+- [Translation Events](./events.md) - Events fired during translation operations
 

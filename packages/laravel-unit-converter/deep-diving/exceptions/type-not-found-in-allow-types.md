@@ -279,6 +279,6 @@ protected array $unitables = ['weight', 'length', 'volume'];
 
 ## Related Exceptions
 
-- [UnitNotFoundException](./unit-not-found) - When unit ID doesn't exist
-- [FromAndToMustSameTypeException](./from-and-to-must-same-type) - When converting between different types
+- [UnitNotFoundException](./unit-not-found.md) - When unit ID doesn't exist
+- [FromAndToMustSameTypeException](./from-and-to-must-same-type.md) - When converting between different types
 

@@ -3,8 +3,6 @@ sidebar_position: 3
 sidebar_label: Translation Service
 ---
 
-import Link from "@docusaurus/Link";
-
 # Translation Service
 
 The `Translation` service provides a **single reusable entry point** for storing translations across any translatable model.  
@@ -298,8 +296,8 @@ Response::make(true, $message, null, $status)
 
 ## Related Documentation
 
-- <Link to="./has-translation">HasTranslation Trait</Link>
-- <Link to="./has-service-translation">HasServiceTranslation Trait</Link>
+- [HasTranslation Trait](./has-translation.md)
+- [HasServiceTranslation Trait](./has-service-translation.md)
 - [Request Traits](/packages/laravel-translation/deep-diving/requests/translation-array-request)
-- <Link to="./events">Events</Link>
+- [Events](./events.md)
 

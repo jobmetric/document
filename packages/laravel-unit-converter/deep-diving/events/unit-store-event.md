@@ -302,6 +302,6 @@ This metadata can be used for:
 
 ## Related Events
 
-- [UnitUpdateEvent](./unit-update-event) - Dispatched when a unit is updated
-- [UnitDeleteEvent](./unit-delete-event) - Dispatched when a unit is deleted
+- [UnitUpdateEvent](./unit-update-event.md) - Dispatched when a unit is updated
+- [UnitDeleteEvent](./unit-delete-event.md) - Dispatched when a unit is deleted
 

@@ -228,7 +228,7 @@ php artisan unit:seed
 
 ## Related Exceptions
 
-- [UnitTypeUseDefaultValueException](./unit-type-use-default-value) - When trying to create another unit with value = 1
-- [UnitTypeCannotChangeDefaultValueException](./unit-type-cannot-change-default-value) - When trying to modify base unit's value
-- [CannotDeleteDefaultValueException](./cannot-delete-default-value) - When trying to delete base unit
+- [UnitTypeUseDefaultValueException](./unit-type-use-default-value.md) - When trying to create another unit with value = 1
+- [UnitTypeCannotChangeDefaultValueException](./unit-type-cannot-change-default-value.md) - When trying to modify base unit's value
+- [CannotDeleteDefaultValueException](./cannot-delete-default-value.md) - When trying to delete base unit
 

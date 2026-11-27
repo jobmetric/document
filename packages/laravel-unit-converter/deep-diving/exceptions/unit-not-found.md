@@ -191,6 +191,6 @@ if ($unit) {
 
 ## Related Exceptions
 
-- [TypeNotFoundInAllowTypesException](./type-not-found-in-allow-types) - When unit key is not allowed
-- [FromAndToMustSameTypeException](./from-and-to-must-same-type) - When converting between different types
+- [TypeNotFoundInAllowTypesException](./type-not-found-in-allow-types.md) - When unit key is not allowed
+- [FromAndToMustSameTypeException](./from-and-to-must-same-type.md) - When converting between different types
 

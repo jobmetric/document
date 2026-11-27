@@ -320,6 +320,6 @@ public function migrateUnit(Request $request): JsonResponse
 
 ## Related Exceptions
 
-- [CannotDeleteDefaultValueException](./cannot-delete-default-value) - When trying to delete base unit
-- [UnitNotFoundException](./unit-not-found) - When unit doesn't exist
+- [CannotDeleteDefaultValueException](./cannot-delete-default-value.md) - When trying to delete base unit
+- [UnitNotFoundException](./unit-not-found.md) - When unit doesn't exist
 

@@ -380,6 +380,6 @@ The deletion and event dispatch happen within a database transaction. If your li
 
 ## Related Events
 
-- [UnitStoreEvent](./unit-store-event) - Dispatched when a unit is created
-- [UnitUpdateEvent](./unit-update-event) - Dispatched when a unit is updated
+- [UnitStoreEvent](./unit-store-event.md) - Dispatched when a unit is created
+- [UnitUpdateEvent](./unit-update-event.md) - Dispatched when a unit is updated
 

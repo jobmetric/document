@@ -250,7 +250,7 @@ if ($response->ok) {
 
 ## Related Exceptions
 
-- [UnitTypeDefaultValueException](./unit-type-default-value) - When first unit doesn't have value = 1
-- [UnitTypeCannotChangeDefaultValueException](./unit-type-cannot-change-default-value) - When trying to modify base unit's value
-- [CannotDeleteDefaultValueException](./cannot-delete-default-value) - When trying to delete base unit
+- [UnitTypeDefaultValueException](./unit-type-default-value.md) - When first unit doesn't have value = 1
+- [UnitTypeCannotChangeDefaultValueException](./unit-type-cannot-change-default-value.md) - When trying to modify base unit's value
+- [CannotDeleteDefaultValueException](./cannot-delete-default-value.md) - When trying to delete base unit
 

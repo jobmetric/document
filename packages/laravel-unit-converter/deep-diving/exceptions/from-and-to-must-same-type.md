@@ -282,6 +282,6 @@ This formula only makes mathematical sense when both units measure the same phys
 
 ## Related Exceptions
 
-- [UnitNotFoundException](./unit-not-found) - When unit ID doesn't exist
-- [TypeNotFoundInAllowTypesException](./type-not-found-in-allow-types) - When unit key is not allowed
+- [UnitNotFoundException](./unit-not-found.md) - When unit ID doesn't exist
+- [TypeNotFoundInAllowTypesException](./type-not-found-in-allow-types.md) - When unit key is not allowed
 

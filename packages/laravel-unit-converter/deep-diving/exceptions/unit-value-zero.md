@@ -175,7 +175,7 @@ If you have such units, just ensure they're never used as the base unit.
 
 ## Related Exceptions
 
-- [UnitTypeDefaultValueException](./unit-type-default-value) - When first unit doesn't have value = 1
-- [UnitTypeCannotChangeDefaultValueException](./unit-type-cannot-change-default-value) - When trying to modify base unit's value
-- [UnitTypeUsedInException](./unit-type-used-in) - When unit is used in relations
+- [UnitTypeDefaultValueException](./unit-type-default-value.md) - When first unit doesn't have value = 1
+- [UnitTypeCannotChangeDefaultValueException](./unit-type-cannot-change-default-value.md) - When trying to modify base unit's value
+- [UnitTypeUsedInException](./unit-type-used-in.md) - When unit is used in relations
 

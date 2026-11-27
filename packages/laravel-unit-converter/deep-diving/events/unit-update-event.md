@@ -361,6 +361,6 @@ public static function definition(): DomainEventDefinition
 
 ## Related Events
 
-- [UnitStoreEvent](./unit-store-event) - Dispatched when a unit is created
-- [UnitDeleteEvent](./unit-delete-event) - Dispatched when a unit is deleted
+- [UnitStoreEvent](./unit-store-event.md) - Dispatched when a unit is created
+- [UnitDeleteEvent](./unit-delete-event.md) - Dispatched when a unit is deleted
 
