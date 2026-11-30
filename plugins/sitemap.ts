@@ -4,12 +4,14 @@ import sitemapPlugin, {type PluginOptions} from '@docusaurus/plugin-sitemap';
 import type {LoadContext, Plugin} from '@docusaurus/types';
 
 const namespace = 'http://www.sitemaps.org/schemas/sitemap/0.9';
+const urlset = `<urlset xmlns="${namespace}" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">`;
 const indexName = 'sitemap_index.xml';
 const groups = ['page', 'post', 'package'] as const;
 type Group = (typeof groups)[number];
 type Items = Awaited<ReturnType<NonNullable<PluginOptions['createSitemapItems']>>>;
 
 const groupLabels: Record<Group, string> = {page: 'Pages', post: 'Blog', package: 'Package documentation'};
+const pageImages: Record<string, string> = {'team/': 'img/majid-mohammadian.png'};
 
 function getGroup(pathname: string, baseUrl: string): Group {
   const section = pathname.slice(baseUrl.length).split('/')[0];
@@ -24,15 +26,15 @@ function escapeXml(value: string): string {
 }
 
 function renderBrowserSitemap(itemsByGroup: Map<Group, Items>): string {
-  const sections = [...itemsByGroup].map(([group, items]) => `
-    <section>
-      <h2>${groupLabels[group]}</h2>
-      <ul>${items.map(({url, lastmod}) => `
-        <li><a href="${escapeXml(url)}">${escapeXml(url)}</a>
-          ${lastmod ? `<time datetime="${escapeXml(lastmod)}">${escapeXml(lastmod)}</time>` : ''}
-        </li>`).join('')}
-      </ul>
-    </section>`);
+  const rows = [...itemsByGroup].flatMap(([group, items]) => items.map(({url, lastmod}) => `
+    <li class="sitemap-item" data-search="${escapeXml(url)}">
+      <div class="sitemap-item__icon" aria-hidden="true">↗</div>
+      <div class="sitemap-item__body">
+        <span class="sitemap-item__label">${groupLabels[group]}</span>
+        <a class="sitemap-item__link" href="${escapeXml(url)}">${escapeXml(url)}</a>
+      </div>
+      ${lastmod ? `<div class="sitemap-item__meta"><time class="sitemap-item__date" datetime="${escapeXml(lastmod)}">${escapeXml(lastmod)}</time></div>` : ''}
+    </li>`));
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -44,18 +46,29 @@ function renderBrowserSitemap(itemsByGroup: Map<Group, Items>): string {
   <script src="../sitemap-filter.js" defer></script>
 </head>
 <body>
-  <main>
-    <a class="brand" href="../">JobMetric</a>
-    <header>
-      <h1>Sitemap</h1>
-      <p>Browse pages, blog posts, and package documentation. <a href="../sitemap_index.xml">View the XML index</a>.</p>
-    </header>
-    <div class="search" hidden>
-      <label for="sitemap-filter">Filter by URL</label>
-      <input id="sitemap-filter" type="search" placeholder="Enter part of an address">
+  <main class="sitemap-shell">
+    <div class="sitemap-blob sitemap-blob--violet" aria-hidden="true"></div>
+    <div class="sitemap-blob sitemap-blob--cyan" aria-hidden="true"></div>
+    <div class="sitemap-blob sitemap-blob--rose" aria-hidden="true"></div>
+    <div class="sitemap-wrap">
+      <a class="sitemap-brand" href="../">Back to site</a>
+      <div class="sitemap-top">
+        <header class="sitemap-hero">
+          <h1>XML Sitemap</h1>
+          <p>Browse pages, blog posts, and package documentation. <a href="../sitemap_index.xml">View the XML index</a>.</p>
+        </header>
+        <div class="sitemap-stats"><span class="sitemap-stat"><strong>${rows.length}</strong> URLs</span></div>
+      </div>
+      <div class="sitemap-toolbar" hidden>
+        <div class="sitemap-search">
+          <input id="sitemap-filter" type="search" aria-label="Search URLs" placeholder="Search URLs..." autocomplete="off">
+        </div>
+      </div>
+      <div class="sitemap-card">
+        <ul class="sitemap-list" id="sitemap-list">${rows.join('')}</ul>
+        <p class="sitemap-empty" id="sitemap-empty" role="status">No URLs match your search.</p>
+      </div>
     </div>
-    <div id="sitemap-entries">${sections.join('')}</div>
-    <p id="no-results" role="status" hidden>No URLs match your filter.</p>
   </main>
 </body>
 </html>
@@ -75,7 +88,7 @@ export default function jobMetricSitemap(context: LoadContext): Plugin<void> {
       const base = new URL(siteConfig.baseUrl, siteConfig.url);
       const stylesheet = `<?xml-stylesheet type="text/xsl" href="${escapeXml(new URL('sitemap.xsl', base).pathname)}"?>`;
       const declaration = '<?xml version="1.0" encoding="UTF-8"?>';
-      const locations: string[] = [];
+      const entries: string[] = [];
       const seen = new Set<string>();
       const itemsByGroup = new Map<Group, Items>();
       let allItems: Promise<Items> | undefined;
@@ -104,17 +117,34 @@ export default function jobMetricSitemap(context: LoadContext): Plugin<void> {
           },
         });
         await generator?.postBuild?.(args);
-        if (!itemsByGroup.has(group)) continue;
+        const items = itemsByGroup.get(group);
+        if (!items) continue;
 
         const file = join(outDir, filename);
         const xml = await readFile(file, 'utf8');
-        await writeFile(file, xml.replace(/^(<\?xml[^?]+\?>)/, `$1\n${stylesheet}\n`), 'utf8');
-        locations.push(new URL(filename, base).href);
+        const styled = xml
+          .replace(/^(<\?xml[^?]+\?>)/, `$1\n${stylesheet}\n`)
+          .replace(/<urlset\b[^>]*>/, urlset);
+        const withImages = group === 'page'
+          ? styled.replace(/<url><loc>([^<]+)<\/loc>(.*?)<\/url>/gs, (entry, loc: string, rest: string) => {
+            const page = new URL(loc).pathname.slice(base.pathname.length);
+            const image = pageImages[page];
+            return image
+              ? `<url><loc>${loc}</loc>${rest}<image:image><image:loc>${escapeXml(new URL(image, base).href)}</image:loc></image:image></url>`
+              : entry;
+          })
+          : styled;
+        await writeFile(file, withImages, 'utf8');
+        const lastmod = items.reduce<string | null>(
+          (latest, item) => item.lastmod && (!latest || item.lastmod > latest) ? item.lastmod : latest,
+          null,
+        );
+        const loc = escapeXml(new URL(filename, base).href);
+        entries.push(`  <sitemap><loc>${loc}</loc>${lastmod ? `<lastmod>${escapeXml(lastmod)}</lastmod>` : ''}</sitemap>`);
       }
 
-      if (locations.length === 0) throw new Error('No indexable routes were found for the sitemap.');
+      if (entries.length === 0) throw new Error('No indexable routes were found for the sitemap.');
 
-      const entries = locations.map((loc) => `  <sitemap><loc>${escapeXml(loc)}</loc></sitemap>`);
       const index = [declaration, stylesheet, `<sitemapindex xmlns="${namespace}">`, ...entries, '</sitemapindex>', ''].join('\n');
       const browserDirectory = join(outDir, 'sitemap');
       await mkdir(browserDirectory, {recursive: true});

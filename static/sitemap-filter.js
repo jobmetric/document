@@ -1,16 +1,12 @@
 const filter = document.getElementById('sitemap-filter');
-const rows = [...document.querySelectorAll('#sitemap-entries li')];
-const sections = [...document.querySelectorAll('#sitemap-entries > section')];
-const empty = document.getElementById('no-results');
+const rows = [...document.querySelectorAll('#sitemap-list .sitemap-item')];
+const empty = document.getElementById('sitemap-empty');
 
-filter.parentElement.hidden = false;
+filter.closest('.sitemap-toolbar').hidden = false;
 filter.addEventListener('input', () => {
   const query = filter.value.trim().toLowerCase();
   for (const row of rows) {
-    row.hidden = !row.querySelector('a').textContent.toLowerCase().includes(query);
+    row.hidden = !row.dataset.search.toLowerCase().includes(query);
   }
-  for (const section of sections) {
-    section.hidden = !section.querySelector('li:not([hidden])');
-  }
-  empty.hidden = rows.some((row) => !row.hidden);
+  empty.classList.toggle('is-visible', !rows.some((row) => !row.hidden));
 });
